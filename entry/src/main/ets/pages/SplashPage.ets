@@ -6,6 +6,8 @@ import { IndexPageBuilder } from './Index'
 @Component
 export struct SplashPage {
   @Provide('NavPathStack') pageStack: NavPathStack = new NavPathStack()
+  @State private splashVisible: boolean = true
+
   aboutToAppear() {
     setTimeout(() => {
       this.pageStack.replacePathByName('Index', null)
@@ -16,9 +18,11 @@ export struct SplashPage {
 
     Navigation(this.pageStack) {
       Column() {
-        LottieAnimation({ politeChickyPath: ConstantUI.RES_LOTTIE_REMINDER })
-          .width(ConstantUI.FULL_WIDTH)
-          .height(ConstantUI.FULL_HEIGHT)
+        if (this.splashVisible) {
+          LottieAnimation({ politeChickyPath: ConstantUI.RES_LOTTIE_REMINDER })
+            .width(ConstantUI.FULL_WIDTH)
+            .height(ConstantUI.FULL_HEIGHT)
+        }
       }
       .width(ConstantUI.FULL_WIDTH)
       .height(ConstantUI.FULL_HEIGHT)
@@ -28,6 +32,9 @@ export struct SplashPage {
     .width(ConstantUI.FULL_WIDTH)
     .height(ConstantUI.FULL_HEIGHT)
     .mode(NavigationMode.Stack)
+    .onNavBarStateChange((visible: boolean): void => {
+      this.splashVisible = visible
+    })
     .hideTitleBar(true)
     .hideBackButton(true)
     .ignoreLayoutSafeArea()
